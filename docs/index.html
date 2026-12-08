@@ -1,295 +1,230 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Official Viewer's Guide to International Baseball Games | Classic Baseball World</title>
-  <meta name="description" content="The definitive weekly guide to watching professional baseball from every league on Earth. MLB, NPB, KBO, CPBL, LMB, Serie A Italia, and 40+ more. A BigBanonos production.">
-  <link rel="icon" href="/favicon.ico">
-  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,400;0,700;0,900;1,700;1,900&family=IBM+Plex+Mono:wght@400;500;700&family=Lora:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
-  <style>
-    :root{--bg:#fff8ec;--bg2:#ffffff;--card:#ffffff;--card2:#fff3df;--text:#0a0a0a;--muted:#4a4a4a;--dim:#7a7a7a;--accent:#ff2d55;--neon:#1e4dff;--gold:#b45309;--rule:#0a0a0a;--rule2:#0a0a0a;--blue:#1e4dff;--teal:#0a8f7a;--orange:#ff7a1a;--purple:#7b1fa2;--acid:#c6ff3d;--mono:'IBM Plex Mono',monospace;--display:'Archivo Black',sans-serif;--serif:'Inter',sans-serif;}
-    *{box-sizing:border-box;margin:0;padding:0;}html{scroll-behavior:smooth;}
-    body{background:var(--bg);color:var(--text);font-family:var(--serif);font-size:15px;line-height:1.65;}
-    a{text-decoration:none;color:inherit;}
-    .site-nav{background:var(--bg2);border-bottom:1px solid var(--rule);padding:12px 24px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;position:sticky;top:0;z-index:100;backdrop-filter:blur(10px);}
-    .brand-block{display:flex;align-items:center;gap:12px;text-decoration:none;}
-    .wbn-logo{height:42px;width:auto;display:block;}
-    .brand-text{font-family:var(--display);font-weight:900;font-size:.78rem;letter-spacing:1px;line-height:1.15;color:var(--text);max-width:220px;text-transform:uppercase;}
-    .brand-text .t2{color:var(--neon);}
-    .site-nav .navlinks{display:flex;gap:6px;flex-wrap:wrap;}
-    .nav-pill{font-family:var(--display);font-size:.7rem;font-weight:700;letter-spacing:1px;padding:4px 12px;border-radius:20px;border:1px solid var(--rule2);color:var(--muted);transition:.2s;}
-    .nav-pill:hover{color:var(--text);border-color:var(--text);}
-    .nav-pill.active{color:var(--gold);border-color:var(--gold);}
-    .hq-link{font-family:var(--display);font-size:.7rem;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:var(--neon);border:1px solid var(--neon);padding:6px 14px;border-radius:4px;display:flex;align-items:center;gap:8px;}
-    .live-dot{width:7px;height:7px;background:var(--neon);border-radius:50%;box-shadow:0 0 5px var(--neon);animation:blink 1.8s infinite;}
-    @keyframes blink{0%,100%{opacity:1}50%{opacity:.3}}
-    .hero{padding:72px 24px 60px;border-bottom:3px solid var(--gold);position:relative;overflow:hidden;}
-    .hero::before{content:'';position:absolute;inset:0;background:repeating-linear-gradient(90deg,rgba(255,255,255,.012) 0 1px,transparent 1px 60px),repeating-linear-gradient(0deg,rgba(255,255,255,.012) 0 1px,transparent 1px 60px);pointer-events:none;}
-    .hero-inner{max-width:1300px;margin:0 auto;position:relative;z-index:1;}
-    .hero-issue{font-family:var(--display);font-size:.72rem;font-weight:900;letter-spacing:5px;text-transform:uppercase;color:var(--gold);margin-bottom:18px;}
-    .hero-title{font-family:var(--display);font-size:clamp(3.2rem,10vw,8.5rem);font-weight:900;font-style:italic;line-height:.88;letter-spacing:-3px;text-transform:uppercase;margin-bottom:18px;}
-    .hero-title .l2{color:var(--neon);display:block;}
-    .hero-title .l3{color:var(--text);display:block;font-size:.42em;font-style:normal;letter-spacing:4px;margin-top:14px;font-weight:700;}
-    .hero-lede{font-family:var(--serif);font-size:1.15rem;font-style:italic;color:var(--muted);max-width:720px;line-height:1.8;margin-top:16px;margin-bottom:32px;}
-    .hero-lede strong{color:var(--text);font-style:normal;}
-    .hero-ctas{display:flex;flex-wrap:wrap;gap:14px;}
-    .cta-primary{background:var(--neon);color:#000;font-family:var(--display);font-weight:900;letter-spacing:2px;padding:14px 28px;border-radius:4px;text-transform:uppercase;font-size:.85rem;transition:.2s;}
-    .cta-primary:hover{background:#fff;transform:translateY(-2px);}
-    .cta-secondary{border:2px solid var(--gold);color:var(--gold);font-family:var(--display);font-weight:900;letter-spacing:2px;padding:12px 26px;border-radius:4px;text-transform:uppercase;font-size:.85rem;transition:.2s;}
-    .cta-secondary:hover{background:var(--gold);color:#000;}
-    .stats-strip{background:var(--bg2);padding:28px 24px;border-bottom:1px solid var(--rule);}
-    .stats-inner{max-width:1300px;margin:0 auto;display:flex;gap:48px;flex-wrap:wrap;justify-content:space-around;}
-    .stat{text-align:center;}
-    .stat-num{font-family:var(--display);font-size:2.3rem;font-weight:900;line-height:1;color:var(--neon);}
-    .stat-lbl{font-family:var(--mono);font-size:.62rem;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--muted);margin-top:6px;}
-    .section{padding:56px 24px;}
-    .section.alt{background:var(--bg2);}
-    .section-inner{max-width:1300px;margin:0 auto;}
-    .section-head{display:flex;align-items:baseline;gap:14px;padding-bottom:16px;margin-bottom:28px;border-bottom:2px solid var(--rule2);flex-wrap:wrap;}
-    .section-num{font-family:var(--mono);font-size:.72rem;color:var(--gold);font-weight:700;letter-spacing:3px;}
-    .section-title{font-family:var(--display);font-size:clamp(1.8rem,4vw,2.8rem);font-weight:900;font-style:italic;letter-spacing:-1px;text-transform:uppercase;line-height:1;}
-    .section-sub{font-family:var(--serif);font-style:italic;color:var(--muted);margin-left:auto;font-size:.95rem;}
-    .card-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:16px;}
-    .card{background:var(--card);border:1px solid var(--rule);border-radius:10px;padding:24px 22px;transition:.2s;position:relative;overflow:hidden;border-top:4px solid var(--gold);}
-    .card:hover{transform:translateY(-4px);border-color:var(--rule2);background:var(--card2);}
-    .card.neon-top{border-top-color:var(--neon);}
-    .card.accent-top{border-top-color:var(--accent);}
-    .card.blue-top{border-top-color:var(--blue);}
-    .card.purple-top{border-top-color:var(--purple);}
-    .card-lead{font-family:var(--display);font-size:.65rem;font-weight:900;letter-spacing:2.5px;text-transform:uppercase;color:var(--gold);margin-bottom:10px;}
-    .card.neon-top .card-lead{color:var(--neon);}
-    .card.accent-top .card-lead{color:var(--accent);}
-    .card.blue-top .card-lead{color:var(--blue);}
-    .card.purple-top .card-lead{color:var(--purple);}
-    .card-title{font-family:var(--display);font-size:1.5rem;font-weight:900;letter-spacing:-.5px;line-height:1.05;margin-bottom:10px;text-transform:uppercase;}
-    .card-body{font-family:var(--serif);font-size:.92rem;color:var(--muted);line-height:1.65;margin-bottom:18px;}
-    .card-body strong{color:var(--text);}
-    .card-cta{font-family:var(--mono);font-size:.72rem;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:var(--neon);display:inline-block;}
-    .card:hover .card-cta{color:#fff;}
-    .manifesto{background:linear-gradient(135deg,var(--card) 0%,var(--card2) 100%);border:1px solid var(--rule);border-left:5px solid var(--gold);border-radius:0 10px 10px 0;padding:36px 40px;margin:40px 0;}
-    .manifesto-tag{font-family:var(--display);font-size:.66rem;font-weight:900;letter-spacing:3px;text-transform:uppercase;color:var(--gold);margin-bottom:14px;}
-    .manifesto-title{font-family:var(--display);font-size:clamp(1.6rem,3vw,2.3rem);font-weight:900;font-style:italic;letter-spacing:-.5px;line-height:1.1;margin-bottom:16px;}
-    .manifesto-body{font-family:var(--serif);font-size:1.05rem;color:var(--muted);line-height:1.8;font-style:italic;}
-    .manifesto-body strong{color:var(--text);font-style:normal;}
-    .footer{border-top:3px solid var(--gold);padding:40px 24px;background:var(--bg2);}
-    .footer-inner{max-width:1300px;margin:0 auto;display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:24px;}
-    .gf-brand{display:flex;align-items:center;gap:14px;}
-    .gf-logo{height:56px;width:auto;}
-    .gf-text{font-family:var(--display);font-weight:900;font-size:1rem;letter-spacing:1px;line-height:1.1;text-transform:uppercase;}
-    .gf-text .t2{color:var(--neon);}
-    .gf-pub{font-family:var(--mono);font-size:.7rem;color:var(--muted);margin-top:14px;line-height:1.7;}
-    .gf-pub a{color:var(--muted);}.gf-pub a:hover{color:var(--neon);}
-    .gf-links{display:flex;gap:14px;flex-wrap:wrap;justify-content:flex-end;}
-    .gf-link{font-family:var(--mono);font-size:.72rem;color:var(--muted);}
-    .gf-link:hover{color:var(--neon);}
-    @media (max-width:700px){.site-nav{position:static;}.brand-text{font-size:.62rem;max-width:140px;}.wbn-logo{height:34px;}.hero{padding:48px 20px 40px;}.stats-inner{gap:28px;}.manifesto{padding:24px 22px;}}
-  </style>
-<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Classic Baseball World · Learn the players. Crack the grid. Watch the world.</title>
+<meta name="description" content="Where to watch winter ball and world baseball tonight, standings, the Immaculate Grid cracker, and the world according to Cardinals fans. A BigBanonos production.">
+<link rel="icon" href="/favicon.ico">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Inter:wght@400;600;700;800&family=IBM+Plex+Mono:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{--red:#C41E3A;--navy:#0C2340;--yellow:#FEDB00;--white:#FFFFFF;--cream:#FFFAEC;--powder:#6CACE4;--ink:#0C2340}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--cream);color:var(--navy);font-family:Inter,system-ui,sans-serif;line-height:1.45}
+a{color:var(--red)}
+.wrap{max-width:1180px;margin:0 auto;padding:0 clamp(16px,4vw,40px)}
+.mono{font-family:'IBM Plex Mono',monospace;letter-spacing:.12em;text-transform:uppercase;font-size:12px}
+/* top bar */
+.top{background:var(--navy);color:var(--white)}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-top:12px;padding-bottom:12px;flex-wrap:wrap}
+.bb{font-family:'Archivo Black';font-size:18px;text-decoration:none;letter-spacing:-.02em}
+.bb .a{color:#ff6b81}.bb .b{color:var(--powder)}.bb .c{color:#ffb020}.bb .d{background:var(--yellow);color:var(--navy);padding:0 .08em}
+nav a{color:var(--white);text-decoration:none;font-weight:700;font-size:14px;margin-left:18px}
+nav a:hover{color:var(--yellow)}
+/* hero */
+.hero{background:var(--red);color:var(--white);border-bottom:8px solid var(--navy)}
+.hero .wrap{padding-top:48px;padding-bottom:44px}
+.hero h1{font-family:'Archivo Black';font-size:clamp(44px,8.5vw,112px);line-height:.86;letter-spacing:-.03em;margin:10px 0 18px;text-transform:uppercase}
+.hero h1 span{color:var(--yellow)}
+.mission{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 26px;padding:0;list-style:none}
+.mission li{background:var(--white);color:var(--navy);font-weight:800;padding:8px 14px;border-radius:999px;font-size:15px}
+.cta{display:flex;gap:14px;flex-wrap:wrap}
+.btn{display:inline-block;padding:16px 22px;font-family:'Archivo Black';font-size:18px;text-decoration:none;border:4px solid var(--navy);box-shadow:6px 6px 0 var(--navy);transition:transform .08s}
+.btn:hover{transform:translate(-2px,-2px)}
+.btn.w{background:var(--white);color:var(--navy)}.btn.y{background:var(--yellow);color:var(--navy)}
+/* guess who strip */
+.gw{display:grid;grid-template-columns:repeat(6,1fr);gap:10px;margin-top:34px}
+.card{perspective:800px;height:118px;cursor:pointer}
+.inner{position:relative;width:100%;height:100%;transition:transform .5s;transform-style:preserve-3d}
+.card:hover .inner,.card.on .inner{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;backface-visibility:hidden;border:3px solid var(--navy);display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:8px}
+.front{background:var(--navy);color:var(--yellow);font-family:'Archivo Black';font-size:42px}
+.front small{font-family:Inter;font-size:11px;color:var(--powder);font-weight:700;letter-spacing:.1em}
+.back{background:var(--white);color:var(--navy);transform:rotateY(180deg)}
+.back b{font-family:'Archivo Black';font-size:15px;line-height:1.1}.back span{font-size:12px;margin-top:4px}
+/* sections */
+section{padding:46px 0;border-bottom:3px solid var(--navy)}
+.sh{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;margin-bottom:18px}
+.sh .n{font-family:'Archivo Black';color:var(--red);font-size:22px}
+.sh h2{font-family:'Archivo Black';font-size:clamp(28px,4.5vw,46px);line-height:1;margin:0;letter-spacing:-.02em}
+.sh .sub{font-size:14px;opacity:.75}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}
+.box{background:var(--white);border:3px solid var(--navy);padding:16px 18px}
+.box h3{margin:0 0 8px;font-family:'Archivo Black';font-size:18px}
+.box .tag{display:inline-block;font-family:'IBM Plex Mono';font-size:11px;font-weight:700;background:var(--navy);color:var(--white);padding:3px 7px;margin-bottom:8px;letter-spacing:.08em}
+.g{display:flex;justify-content:space-between;gap:10px;padding:7px 0;border-top:1px dashed rgba(12,35,64,.25);font-size:15px}
+.g:first-of-type{border-top:0}.g .t{font-family:'IBM Plex Mono';font-weight:700;white-space:nowrap}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th{background:var(--navy);color:var(--white);text-align:left;padding:7px 8px;font-size:12px;letter-spacing:.06em;text-transform:uppercase}
+td{padding:7px 8px;border-bottom:1px solid rgba(12,35,64,.15)}
+td.c,th.c{text-align:center}
+tr.cut td{border-bottom:3px solid var(--red)}
+.note{font-size:13px;opacity:.75;margin-top:8px}
+.lock{background:var(--navy);color:var(--white)}
+.lock .sh h2{color:var(--yellow)}
+.lock .big{font-family:'Archivo Black';font-size:clamp(70px,13vw,150px);line-height:.9;color:var(--white)}
+.lock .big small{font-size:.22em;color:var(--powder);display:block;font-family:Inter;font-weight:800;letter-spacing:.1em;text-transform:uppercase}
+.lock ul{line-height:1.7}
+.play a.box{text-decoration:none;color:var(--navy);transition:transform .08s;box-shadow:5px 5px 0 var(--red)}
+.play a.box:hover{transform:translate(-2px,-2px)}
+.play .em{font-size:34px}
+.stl{background:var(--red);color:var(--white)}
+.stl .sh h2,.stl .sh .n{color:var(--white)}
+.stl .box{color:var(--navy)}
+.foot{background:var(--navy);color:var(--white);padding:34px 0;font-size:14px}
+.foot a{color:var(--yellow)}
+@media(max-width:760px){.gw{grid-template-columns:repeat(3,1fr)}nav a{margin-left:12px}}
+</style>
 </head>
 <body>
 
-<nav class="site-nav">
-  <a href="/index.html" class="brand-block">
-    <span class="bbw" style="font-family:'Archivo Black',sans-serif;font-size:22px;letter-spacing:-.02em;line-height:1;white-space:nowrap"><span style="color:#ff2d55">BIG</span><span style="color:#1e4dff">BA</span><span style="color:#ff7a1a">NO</span><span style="background:#c6ff3d;color:#0a0a0a;padding:0 3px">NOS</span></span>
-    <div class="brand-text">Official Viewer's Guide<br><span class="t2">to International Baseball</span></div>
-  </a>
-  <div class="navlinks">
-    <a href="/index.html" class="nav-pill active">Home</a>
-    <a href="/leagues.html" class="nav-pill">Leagues</a>
-    <a href="/schedules.html" class="nav-pill">Schedules</a>
-    <a href="/streaming.html" class="nav-pill">Streaming</a>
-    <a href="/viewers-guide-may-4.html" class="nav-pill">This Week's Guide</a>
-    <a href="/wbc2026.html" class="nav-pill">WBC 2026</a>
-    <a href="/grid.html" class="nav-pill" style="background:#c6ff3d">Grid Cracker</a>
-  </div>
-  <a href="https://bigbanonos.com/" class="hq-link">⚾ bigbanonos.com</a>
-</nav>
+<div class="top"><div class="wrap">
+  <a class="bb" href="https://bigbanonos.com/"><span class="a">BIG</span><span class="b">BA</span><span class="c">NO</span><span class="d">NOS</span></a>
+  <nav><a href="#tonight">Tonight</a><a href="#standings">Standings</a><a href="#play">Play</a><a href="#cardinals">Cardinals</a><a href="/leagues.html">Leagues</a></nav>
+</div></div>
 
-<div class="hero">
-  <div class="hero-inner">
-    <div class="hero-issue">Where to watch · Every league on Earth · The world according to Cardinals fans</div>
-    <h1 class="hero-title">
-      The Official
-      <span class="l2">Viewer's Guide</span>
-      <span class="l3">to International Baseball Games</span>
-    </h1>
-    <p class="hero-lede">
-      Professional baseball is played in <strong>26 countries on 5 continents</strong> — and until now, nobody has put the whole thing in one place, told you how to watch it, and done it beautifully. We do. <strong>Every league, every country, every schedule, every streaming platform</strong>, in a weekly guide inspired by the Sunday newspapers of the 1980s and built for the screens of today. A BigBanonos production, for fans who think the St. Louis Cardinals are the greatest team ever assembled.
-    </p>
-    <div class="hero-ctas">
-      <a href="/viewers-guide-may-4.html" class="cta-primary">Open This Week's Guide →</a>
-      <a href="/leagues.html" class="cta-secondary">Browse All Leagues</a>
-    </div>
+<header class="hero"><div class="wrap">
+  <div class="mono">Classic Baseball World · A BigBanonos production</div>
+  <h1>Learn the players.<br><span>Crack the grid.</span><br>Watch the world.</h1>
+  <ul class="mission">
+    <li>Cut out the noise</li><li>Crack Immaculate Grids</li><li>Keep the vibes immaculate</li><li>Immaculate Cardinals coverage</li><li>Baseball in 26 countries</li>
+  </ul>
+  <div class="cta">
+    <a class="btn w" href="https://worldbaseball.com">This is where I World Baseball →</a>
+    <a class="btn y" href="#cardinals">This is where I St. Louis Cardinals →</a>
   </div>
-</div>
-
-<div class="stats-strip">
-  <div class="stats-inner">
-    <div class="stat"><div class="stat-num">45+</div><div class="stat-lbl">Leagues Tracked</div></div>
-    <div class="stat"><div class="stat-num">26</div><div class="stat-lbl">Countries</div></div>
-    <div class="stat"><div class="stat-num">5</div><div class="stat-lbl">Continents</div></div>
-    <div class="stat"><div class="stat-num">365</div><div class="stat-lbl">Days Per Year</div></div>
-    <div class="stat"><div class="stat-num">1</div><div class="stat-lbl">Viewer's Guide</div></div>
+  <div class="gw" aria-label="Guess who: flip a card">
+    <div class="card"><div class="inner"><div class="face front">?<small>FLIP ME</small></div><div class="face back"><b>Stan Musial</b><span>3,630 hits: 1,815 home, 1,815 road</span></div></div></div>
+    <div class="card"><div class="inner"><div class="face front">?<small>FLIP ME</small></div><div class="face back"><b>Bob Gibson</b><span>1.12 ERA in 1968</span></div></div></div>
+    <div class="card"><div class="inner"><div class="face front">?<small>FLIP ME</small></div><div class="face back"><b>Ozzie Smith</b><span>13 straight Gold Gloves</span></div></div></div>
+    <div class="card"><div class="inner"><div class="face front">?<small>FLIP ME</small></div><div class="face back"><b>Lou Brock</b><span>938 stolen bases</span></div></div></div>
+    <div class="card"><div class="inner"><div class="face front">?<small>FLIP ME</small></div><div class="face back"><b>Yadier Molina</b><span>9 Gold Gloves behind the plate</span></div></div></div>
+    <div class="card"><div class="inner"><div class="face front">?<small>FLIP ME</small></div><div class="face back"><b>Albert Pujols</b><span>703 home runs</span></div></div></div>
   </div>
-</div>
+</div></header>
 
-<div class="section">
-  <div class="section-inner">
-    <div class="manifesto">
-      <div class="manifesto-tag">The Vision</div>
-      <h2 class="manifesto-title">Every Game. Every League. Every Sunday.</h2>
-      <p class="manifesto-body">
-        The best hours of American sports media weren't the ESPN highlights or the cable-sub arguments. They were the <strong>Sunday TV Guide inserts</strong> — the glossy, grid-laid, photographed weekly previews that told you exactly what was on, exactly when, and exactly why you should care. We are reviving that format for <strong>international baseball</strong> — the one sport whose global footprint has never been properly served by a weekly guide. MLB. NPB. KBO. CPBL. LMB. Serie A Italia. Hoofdklasse. Baseball United. Winter ball across the Caribbean. Every game, every time zone, every streaming link. <strong>Beautiful on a screen. Printable on a page. Updated every week.</strong>
-      </p>
-    </div>
+<section id="tonight"><div class="wrap">
+  <div class="sh"><span class="n">01</span><h2>Tonight in world baseball</h2><span class="sub">Tuesday, Dec. 8 · all times Eastern</span></div>
+  <div class="grid2">
+    <div class="box"><span class="tag">🇩🇴 LIDOM · MLB.TV</span><h3>Dominican Republic</h3>
+      <div class="g"><span>Escogido at Estrellas</span><span class="t">6:30</span></div>
+      <div class="g"><span>Gigantes at Licey</span><span class="t">6:30</span></div>
+      <div class="g"><span>Toros at Águilas</span><span class="t">6:30</span></div>
+      <div class="note"><a href="/league/lidom.html">Full LIDOM guide →</a></div></div>
+    <div class="box"><span class="tag">🇻🇪 LVBP</span><h3>Venezuela</h3>
+      <div class="g"><span>Caracas at Anzoátegui</span><span class="t">6:00</span></div>
+      <div class="g"><span>La Guaira at Margarita</span><span class="t">6:00</span></div>
+      <div class="g"><span>Aragua at Magallanes</span><span class="t">6:00</span></div>
+      <div class="note"><a href="/league/lvbp.html">LVBP guide →</a></div></div>
+    <div class="box"><span class="tag">🇵🇷 LBPRC</span><h3>Puerto Rico</h3>
+      <div class="g"><span>Mayagüez at Caguas</span><span class="t">6:21</span></div>
+      <div class="g"><span>Ponce at Santurce</span><span class="t">6:21</span></div>
+      <div class="g"><span>San Juan at Carolina</span><span class="t">6:21</span></div>
+      <div class="note"><a href="/league/lbprc.html">LBPRC guide →</a></div></div>
+    <div class="box"><span class="tag">🇲🇽 LMP · MLB.TV</span><h3>Mexico</h3>
+      <div class="g"><span>Hermosillo at Culiacán</span><span class="t">9:05</span></div>
+      <div class="g"><span>Mexicali at Mazatlán</span><span class="t">9:30</span></div>
+      <div class="g"><span>Obregón at Navojoa</span><span class="t">9:30</span></div>
+      <div class="g"><span>Jalisco at Guasave</span><span class="t">9:30</span></div>
+      <div class="g"><span>Nayarit at Los Mochis</span><span class="t">9:30</span></div>
+      <div class="note"><a href="/league/lamp.html">LMP guide →</a></div></div>
   </div>
-</div>
+</div></section>
 
-<div class="section alt">
-  <div class="section-inner">
-    <div class="section-head">
-      <div><div class="section-num">01</div><h2 class="section-title">This Week's Guide</h2></div>
-      <div class="section-sub">Updated every Sunday for the week ahead</div>
-    </div>
-    <div class="card-grid">
-      <a href="/viewers-guide-may-4.html" class="card neon-top">
-        <div class="card-lead">Current Issue · May 4–10</div>
-        <h3 class="card-title">The Weekly Viewer's Guide</h3>
-        <p class="card-body">Every international baseball game this week — <strong>NPB, KBO, CPBL, LMB, Serie A Italia</strong>, plus MLB marquee windows — with times converted to ET, streaming platforms verified, and editorial notes on the matchups that matter.</p>
-        <span class="card-cta">Open Issue 001 →</span>
-      </a>
-      <a href="/wbc2026.html" class="card accent-top">
-        <div class="card-lead">Special Edition</div>
-        <h3 class="card-title">WBC 2026 Complete</h3>
-        <p class="card-body">Full results from the <strong>2026 World Baseball Classic</strong> — Venezuela crowned champions, Italy's Cinderella semifinal run, Team USA's quarterfinal exit.</p>
-        <span class="card-cta">See Results →</span>
-      </a>
-      <a href="/marlins.html" class="card blue-top">
-        <div class="card-lead">WBN Beat Coverage</div>
-        <h3 class="card-title">The Miami Marlins Files</h3>
-        <p class="card-body">Matt Tallarini's beat coverage — the <strong>Marlins' international-pipeline identity</strong> game by game. Cabrera, Alcántara, and the Latin core feeding a new era of South Florida baseball.</p>
-        <span class="card-cta">Open Dashboard →</span>
-      </a>
-    </div>
+<section id="standings"><div class="wrap">
+  <div class="sh"><span class="n">02</span><h2>Standings</h2><span class="sub">Tabla de posiciones · through Dec. 7</span></div>
+  <div class="grid2">
+    <div class="box"><span class="tag">🇩🇴 LIDOM</span>
+      <table><tr><th>Team</th><th class="c">W-L</th><th class="c">GB</th></tr>
+      <tr><td>Estrellas Orientales</td><td class="c">22-16</td><td class="c">—</td></tr>
+      <tr><td>Leones del Escogido</td><td class="c">21-17</td><td class="c">1</td></tr>
+      <tr><td>Tigres del Licey</td><td class="c">21-17</td><td class="c">1</td></tr>
+      <tr class="cut"><td>Gigantes del Cibao</td><td class="c">19-19</td><td class="c">3</td></tr>
+      <tr><td>Águilas Cibaeñas</td><td class="c">17-21</td><td class="c">5</td></tr>
+      <tr><td>Toros del Este</td><td class="c">14-24</td><td class="c">8</td></tr></table>
+      <div class="note">Top four (above the red line) make the round robin. Season ends Dec. 22.</div></div>
+    <div class="box"><span class="tag">🇻🇪 LVBP</span>
+      <table><tr><th>Team</th><th class="c">W-L</th></tr>
+      <tr><td>Leones del Caracas</td><td class="c">25-16</td></tr>
+      <tr><td>Tigres de Aragua</td><td class="c">24-17</td></tr>
+      <tr><td>Cardenales de Lara</td><td class="c">23-19</td></tr>
+      <tr><td>Tiburones de La Guaira</td><td class="c">22-21</td></tr>
+      <tr class="cut"><td>Navegantes del Magallanes</td><td class="c">21-21</td></tr>
+      <tr><td>Caribes de Anzoátegui</td><td class="c">19-21</td></tr>
+      <tr><td>Águilas del Zulia</td><td class="c">18-26</td></tr>
+      <tr><td>Bravos de Margarita</td><td class="c">16-27</td></tr></table>
+      <div class="note">Six teams reach the postseason: a best-of-three wild card, then a round robin.</div></div>
+    <div class="box"><span class="tag">🇲🇽 LMP · overall record</span>
+      <table><tr><th>Team</th><th class="c">W-L</th></tr>
+      <tr><td>Águilas de Mexicali</td><td class="c">28-19</td></tr>
+      <tr><td>Naranjeros de Hermosillo</td><td class="c">27-19</td></tr>
+      <tr><td>Algodoneros de Guasave</td><td class="c">26-18</td></tr>
+      <tr><td>Cañeros de Los Mochis</td><td class="c">27-20</td></tr>
+      <tr><td>Tomateros de Culiacán</td><td class="c">25-22</td></tr>
+      <tr><td>Charros de Jalisco</td><td class="c">23-24</td></tr>
+      <tr><td>Yaquis de Obregón</td><td class="c">22-24</td></tr>
+      <tr><td>Jaguares de Nayarit</td><td class="c">20-25</td></tr>
+      <tr><td>Venados de Mazatlán</td><td class="c">17-25</td></tr>
+      <tr><td>Mayos de Navojoa</td><td class="c">14-33</td></tr></table>
+      <div class="note">The LMP ranks teams by points from each half of the season; this is the full-season record.</div></div>
   </div>
-</div>
+</div></section>
 
-<div class="section">
-  <div class="section-inner">
-    <div class="section-head">
-      <div><div class="section-num">02</div><h2 class="section-title">The League Directory</h2></div>
-      <div class="section-sub">Click any league for streaming, schedule, and teams</div>
-    </div>
-    <div class="card-grid">
-      <a href="/leagues.html" class="card neon-top">
-        <div class="card-lead">Filterable Master Index</div>
-        <h3 class="card-title">All 45+ Leagues on Earth</h3>
-        <p class="card-body">Filter by <strong>country, season, cost, or status</strong>. Map of every professional baseball league in the world. Every card links to a full page.</p>
-        <span class="card-cta">Browse the Directory →</span>
-      </a>
-      <a href="/league/mlb.html" class="card accent-top">
-        <div class="card-lead">🇺🇸 United States</div>
-        <h3 class="card-title">Major League Baseball</h3>
-        <p class="card-body">Every platform (<strong>ESPN Unlimited, NBC/Peacock, Apple, Netflix, FOX, TBS, MLB.TV</strong>), all 30 teams, 2026 rights realignment explained.</p>
-        <span class="card-cta">MLB Full Page →</span>
-      </a>
-      <a href="/league/npb.html" class="card accent-top">
-        <div class="card-lead">🇯🇵 Japan</div>
-        <h3 class="card-title">Nippon Professional Baseball</h3>
-        <p class="card-body">The Pacific League + Central League. The <strong>interleague window hack</strong> for US fans. Time zone conversions, streaming breakdown.</p>
-        <span class="card-cta">NPB Full Page →</span>
-      </a>
-      <a href="/league/kbo.html" class="card blue-top">
-        <div class="card-lead">🇰🇷 South Korea · FREE</div>
-        <h3 class="card-title">KBO League</h3>
-        <p class="card-body">Every KBO game streams <strong>free worldwide on SOOP</strong>. 12.3M fans in 2025 — a league record.</p>
-        <span class="card-cta">KBO Full Page →</span>
-      </a>
-      <a href="/league/cpbl.html" class="card blue-top">
-        <div class="card-lead">🇹🇼 Taiwan · 2024 Premier12 Champs</div>
-        <h3 class="card-title">Chinese Professional Baseball League</h3>
-        <p class="card-body">CPBL, home of the <strong>2024 Premier12 world champions</strong>. Wei Chuan Dragons free on YouTube.</p>
-        <span class="card-cta">CPBL Full Page →</span>
-      </a>
-      <a href="/league/lmb.html" class="card purple-top">
-        <div class="card-lead">🇲🇽 Mexico · Summer</div>
-        <h3 class="card-title">Liga Mexicana de Béisbol</h3>
-        <p class="card-body">Mexico's <strong>101st season</strong>. 20 teams, jonron.tv streaming, Diablos Rojos chasing a three-peat.</p>
-        <span class="card-cta">LMB Full Page →</span>
-      </a>
-    </div>
+<section class="lock"><div class="wrap">
+  <div class="sh"><span class="n" style="color:var(--yellow)">03</span><h2>The MLB lockout</h2></div>
+  <div class="grid2">
+    <div><div class="big"><span id="days">—</span><small>days without MLB</small></div></div>
+    <div><ul>
+      <li>Owners locked out the players at 12:01 a.m. ET on Dec. 2, 2026.</li>
+      <li>Free agency, trades and team facilities are frozen for every player on a 40-man roster: 30 teams × 40 = <b>1,200 players</b>.</li>
+      <li>Winter ball is the only place to see a lot of them right now. That's what this page is for.</li>
+    </ul></div>
   </div>
-</div>
+</div></section>
 
-<div class="section alt">
-  <div class="section-inner">
-    <div class="section-head">
-      <div><div class="section-num">03</div><h2 class="section-title">How to Watch Anything</h2></div>
-      <div class="section-sub">Platforms, prices, and territorial restrictions</div>
-    </div>
-    <div class="card-grid">
-      <a href="/streaming.html" class="card neon-top">
-        <div class="card-lead">Master Streaming Guide</div>
-        <h3 class="card-title">Every Platform, Ranked</h3>
-        <p class="card-body">The complete breakdown — <strong>ESPN Unlimited, MLB.TV, Pacific League TV, SOOP, HamiVideo, jonron.tv, BeisbolPlay, FIBSchannel3</strong>, and more. What to pay. What's free. What works in the US.</p>
-        <span class="card-cta">Streaming Intel →</span>
-      </a>
-      <a href="/schedules.html" class="card accent-top">
-        <div class="card-lead">Time Zone Conversions</div>
-        <h3 class="card-title">When to Watch From Anywhere</h3>
-        <p class="card-body">Japan games at 4 AM ET. Italy games at 2 PM. Korea at 5:30 AM. Mexico at 8:30 PM. Every window, every league, every time zone.</p>
-        <span class="card-cta">Schedule Hub →</span>
-      </a>
-      <a href="/movies.html" class="card purple-top">
-        <div class="card-lead">Cinema</div>
-        <h3 class="card-title">The Baseball Movie Database</h3>
-        <p class="card-body">Field of Dreams to Moneyball, Sugar to A League of Their Own — baseball's cinematic canon, curated.</p>
-        <span class="card-cta">Open Archive →</span>
-      </a>
-    </div>
+<section id="play" class="play"><div class="wrap">
+  <div class="sh"><span class="n">04</span><h2>Play</h2><span class="sub">Built to crack Immaculate Grids</span></div>
+  <div class="grid2">
+    <a class="box" href="/grid.html"><div class="em">🧩</div><h3>Grid Cracker</h3>Pick two teams or a team and a category. Every player who fits, rarest first.</a>
+    <a class="box" href="/grid.html#stack"><div class="em">🥞</div><h3>Stack It</h3>Cardinals × Reds × Rays × 100+ strikeouts. As many conditions as you want.</a>
+    <a class="box" href="/grid.html#bridge"><div class="em">🌉</div><h3>Cardinals Bridge</h3>Every franchise pair, connected through St. Louis.</a>
   </div>
-</div>
+</div></section>
 
-<div class="section">
-  <div class="section-inner">
-    <div class="manifesto" style="border-left-color:var(--neon);background:linear-gradient(135deg,rgba(0,255,157,.04) 0%,rgba(0,255,157,.01) 100%);">
-      <div class="manifesto-tag" style="color:var(--neon);">Powered By</div>
-      <h2 class="manifesto-title">World Baseball Network</h2>
-      <p class="manifesto-body">
-        <strong>classicbaseball.world</strong> is a publication of the <strong><a href="https://worldbaseball.com" target="_blank" style="color:var(--neon);">World Baseball Network (WBN)</a></strong> — the editorial home for international baseball coverage, from Dominican academies to Japanese stadiums to the Italian Serie A. Visit worldbaseball.com for beat reporting, game recaps, and feature journalism. Visit classicbaseball.world every week for the Official Viewer's Guide.
-      </p>
-      <div style="margin-top:20px;">
-        <a href="https://worldbaseball.com" target="_blank" class="cta-primary" style="background:var(--neon);">Visit bigbanonos.com →</a>
-      </div>
-    </div>
+<section id="cardinals" class="stl"><div class="wrap">
+  <div class="sh"><span class="n">05</span><h2>The world according to Cardinals fans</h2></div>
+  <div class="grid2">
+    <div class="box"><span class="tag">🇩🇴 Winter ball</span><h3>Cardinals around the world</h3>
+      <div class="g"><span>Leo Bernal (C)</span><span class="t">Estrellas</span></div>
+      <div class="g"><span>César Prieto (INF)</span><span class="t">Estrellas</span></div>
+      <div class="g"><span>Joshua Báez (OF)</span><span class="t">LIDOM</span></div>
+      <div class="g"><span>Rainiel Rodríguez (C)</span><span class="t">LIDOM</span></div>
+      <div class="g"><span>Randel Clemente</span><span class="t">LIDOM</span></div>
+      <div class="note">Leo Bernal caught Monday's Águilas–Estrellas game, batting ninth.</div></div>
+    <div class="box"><span class="tag">⚾ The thesis</span><h3>The greatest team ever assembled</h3>
+      The St. Louis Cardinals are the greatest team ever assembled, in any sport, any year, including fantasy teams. We're just getting started.
+      <div class="note" style="margin-top:12px"><a href="/grid.html#bridge">Prove it with the Cardinals Bridge →</a></div></div>
   </div>
-</div>
+</div></section>
 
-<div class="footer">
-  <div class="footer-inner">
-    <div>
-      <div class="gf-brand">
-        <span class="bbw" style="font-family:'Archivo Black',sans-serif;font-size:22px;letter-spacing:-.02em;line-height:1;white-space:nowrap"><span style="color:#ff2d55">BIG</span><span style="color:#1e4dff">BA</span><span style="color:#ff7a1a">NO</span><span style="background:#c6ff3d;color:#0a0a0a;padding:0 3px">NOS</span></span>
-        <div class="gf-text">Official Viewer's Guide<br><span class="t2">to International Baseball</span></div>
-      </div>
-      <div class="gf-pub">
-        A publication of <a href="https://worldbaseball.com" target="_blank">World Baseball Network (WBN)</a> · classicbaseball.world<br>
-        Vol. 1 · Issue 001 · Season 2026 · Verified April 2026
-      </div>
-    </div>
-    <div class="gf-links">
-      <a href="/leagues.html" class="gf-link">Leagues</a>
-      <a href="/schedules.html" class="gf-link">Schedules</a>
-      <a href="/streaming.html" class="gf-link">Streaming</a>
-      <a href="/viewers-guide-may-4.html" class="gf-link">This Week</a>
-      <a href="/marlins.html" class="gf-link">Marlins</a>
-      <a href="/wbc2026.html" class="gf-link">WBC 2026</a>
-      <a href="https://worldbaseball.com" target="_blank" class="gf-link">bigbanonos.com</a>
-    </div>
+<section><div class="wrap">
+  <div class="sh"><span class="n">06</span><h2>The archive</h2></div>
+  <div class="grid2">
+    <a class="box" href="/leagues.html" style="text-decoration:none;color:var(--navy)"><h3>Every league on Earth</h3>45+ leagues: where to watch, schedules, teams.</a>
+    <a class="box" href="/wbc2026.html" style="text-decoration:none;color:var(--navy)"><h3>WBC 2026</h3>Venezuela's title, Italy's run, every result.</a>
+    <a class="box" href="/movies.html" style="text-decoration:none;color:var(--navy)"><h3>Baseball movies</h3>The database, from Field of Dreams on down.</a>
+    <a class="box" href="/marlins.html" style="text-decoration:none;color:var(--navy)"><h3>The Marlins files</h3>Matt Tallarini's beat coverage.</a>
   </div>
-</div>
+</div></section>
 
-<script data-goatcounter="https://bigbanonos.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<div class="foot"><div class="wrap">
+  Classic Baseball World is a BigBanonos production. For news, recaps and the global game every day, read <a href="https://worldbaseball.com">World Baseball Network</a>. Music, hoops and more at <a href="https://bigbanonos.com/">bigbanonos.com</a>.
+</div></div>
+
+<script>
+document.querySelectorAll('.card').forEach(c=>c.addEventListener('click',()=>c.classList.toggle('on')));
+(function(){var s=new Date('2026-12-02T05:01:00Z');var d=Math.floor((Date.now()-s)/864e5)+1;document.getElementById('days').textContent=d>0?d:'—';})();
+</script>
 </body>
 </html>
