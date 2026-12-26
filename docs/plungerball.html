@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Plungerball: Free Baseball Game, One Button, No Download | Classic Baseball World</title>
+<meta name="description" content="A free baseball game you can play right now. One button. Tap to swing, three outs, and a bathroom attendant who bats with a plunger. Tour the winter ball countries.">
+<link rel="canonical" href="https://classicbaseball.world/plungerball.html"><link rel="icon" href="/favicon.ico">
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--red:#C41E3A;--navy:#0C2340;--yellow:#FEDB00;--cream:#FFFAEC}*{box-sizing:border-box}
+body{margin:0;background:var(--cream);color:var(--navy);font:17px/1.5 Inter,system-ui,sans-serif;overflow-x:clip}
+a{color:var(--red)}h1,h2,.k{font-family:"Archivo Black",Impact,sans-serif;font-weight:400;line-height:1;margin:0}
+.top{background:var(--navy);color:#fff;font-size:15px;padding:12px 18px;display:flex;justify-content:space-between;gap:12px;align-items:center;font-weight:800}.top a{color:#fff;text-decoration:none}.top a:last-child{color:var(--yellow)}
+.pg{max-width:1040px;margin:auto;padding:18px;display:grid;grid-template-columns:minmax(0,470px) minmax(0,1fr);gap:28px;align-items:start}
+.gm{border:4px solid var(--navy);border-radius:16px;overflow:hidden;background:#fff}
+#pk{background:var(--red);color:#fff;text-align:center;font-weight:800;padding:6px}.sb{display:grid;grid-template-columns:repeat(5,1fr);background:var(--navy);color:#fff;text-align:center}.sb div{padding:8px 4px;border-left:2px solid #2c4466}.sb div:first-child{border:0}.sb span{display:block;font-size:13px}.sb b{font:400 22px/1.1 "Archivo Black",sans-serif;color:var(--yellow)}
+canvas{display:block;width:100%;height:auto;aspect-ratio:400/520;touch-action:manipulation;cursor:pointer;-webkit-tap-highlight-color:transparent}
+#call{margin:0;padding:12px 16px;min-height:72px;font-weight:700;font-size:18px;border-top:4px solid var(--navy)}
+#go{display:block;width:100%;border:0;border-top:4px solid var(--navy);background:var(--yellow);color:var(--navy);font:400 28px/1 "Archivo Black",sans-serif;padding:20px;min-height:74px;cursor:pointer;touch-action:manipulation;user-select:none;-webkit-user-select:none}
+#go:active{background:#ffe95c}:focus-visible{outline:4px solid #6CACE4;outline-offset:-4px}
+.side h1{font-size:clamp(40px,7vw,68px);letter-spacing:-.03em}.side p{margin:12px 0}.side li{margin:5px 0}
+.row{display:flex;gap:10px;flex-wrap:wrap}.row button,.row a{font:800 16px Inter,sans-serif;padding:12px 16px;border:3px solid var(--navy);border-radius:10px;background:#fff;color:var(--navy);min-height:48px;cursor:pointer;text-decoration:none}
+@media(max-width:800px){.pg{grid-template-columns:1fr;padding:10px 10px 30px;gap:18px}.side{padding:0 6px}canvas{aspect-ratio:400/470}}
+</style></head><body>
+<div class="top"><a href="/">← Home</a><a href="/#tonight">Tonight's real scores</a></div>
+<main class="pg"><div class="gm"><div class="sb"><div><span>Runs</span><b id="rn">0</b></div><div><span>Balls</span><b id="bl">0</b></div><div><span>Strikes</span><b id="sk">0</b></div><div><span>Outs</span><b id="ou">0</b></div><div><span>Best</span><b id="be">0</b></div></div>
+<div id="pk">Santo Domingo</div>
+<canvas id="c" width="800" height="1040" aria-label="A ballpark. The attendant is at the plate with a plunger."></canvas>
+<p id="call" aria-live="polite">One button. Swing when the ball gets to the plate. You get three outs.</p><button id="go" type="button">PLAY BALL</button></div>
+<div class="side"><h1>Plunger&shy;ball</h1><p>There's no MLB, so the bathroom attendant is taking his cuts. He couldn't find a bat.</p>
+<ul><li><b>Tap, click or hit the space bar</b> to swing.</li><li><b>Early</b> pulls it to left. <b>Late</b> pushes it to right.</li><li><b>Right on time</b> and it's gone.</li><li>If it's not a strike, <b>leave it alone</b>. Four of those and you walk.</li><li>Every five runs, you're in a new country and they throw harder.</li></ul>
+<div class="row"><button type="button" id="sh">Send my score</button><button type="button" id="mu" aria-pressed="false">Sound: on</button></div>
+<p id="lk"></p><p style="font-size:15px">More games: <a href="/grid.html">Grid Cracker</a> · <a href="https://bigbanonos.com/jeux/" target="_blank" rel="noopener">Les Jeux, for the NBA</a> · <a href="https://bigbanonos.com/#bathroom" target="_blank" rel="noopener">Use the bathroom</a></p></div></main>
+<script>
+(function(){
+var $=function(i){return document.getElementById(i)},cv=$('c'),x=cv.getContext('2d'),W=400,H=520,HX=200,HY=440,PX=200,PY=222;
+var PK=[['Santo Domingo','#6CACE4','#2f9e57','the Dominican Republic'],['Caracas','#f6b26b','#2a8f5b','Venezuela'],['Hermosillo','#ff9a76','#6f9f4a','Mexico'],['Mayagüez','#5ec6d6','#2f9e57','Puerto Rico'],['Adelaide','#9fd0ff','#8aa83f','Australia'],['Osaka','#c9b6e4','#2f8f6a','Japan'],['Taipei','#f3a6b5','#2c8a62','Taiwan'],['St. Louis','#C41E3A','#1f7a44','the best baseball town there is']];
+var S={},st='idle',t0=0,P=null,B=null,sw=0,best=0,snd=true,ac,rm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+try{best=+localStorage.getItem('plungerball')||0}catch(e){}$('be').textContent=best;
+function pick(a){return a[Math.floor(Math.random()*a.length)]}
+function say(t){$('call').textContent=t}
+function pop(f,d,v,ty){if(!snd)return;try{ac=ac||new(window.AudioContext||window.webkitAudioContext)();var o=ac.createOscillator(),g=ac.createGain(),n=ac.currentTime;o.type=ty||'square';o.frequency.setValueAtTime(f,n);o.frequency.exponentialRampToValueAtTime(Math.max(40,f*.45),n+d);g.gain.setValueAtTime(v||.12,n);g.gain.exponentialRampToValueAtTime(.001,n+d);o.connect(g).connect(ac.destination);o.start(n);o.stop(n+d)}catch(e){}}
+function park(){return PK[Math.min(PK.length-1,Math.floor(S.r/5))]}
+function hud(){$('rn').textContent=S.r;$('bl').textContent=S.b;$('sk').textContent=S.s;$('ou').textContent=S.o;$('pk').textContent=park()[0]}
+function start(){S={r:0,b:0,s:0,o:0,on:[0,0,0],n:0,hr:0,h:0};hud();$('go').textContent='SWING';$('lk').textContent='';say('Santo Domingo. First pitch. Relax your shoulders.');wind(900)}
+function wind(d){st='wind';B=null;t0=performance.now()+(d||0);}
+function throwIt(n){S.n++;var lv=Math.floor(S.r/5),r=Math.random(),k=r<.5?'fast':r<.72?'slow':r<.9?'curve':'soap',ball=Math.random()<.24;
+ if(S.n===1){k='fast';ball=false}
+ var d={fast:980,slow:1420,curve:1160,soap:1240}[k]*Math.max(.55,1-lv*.075)*(.95+Math.random()*.1);
+ P={k:k,d:d,x:ball?(Math.random()<.5?-1:1)*(38+Math.random()*12):(Math.random()-.5)*22,ball:ball,cv:k==='curve'?(Math.random()<.5?-1:1)*34:0,sw:false};st='pitch';t0=n;sw=0;pop(220,.06,.05,'triangle')}
+function prog(u){return P.k==='soap'?(u<.55?u*.72:.396+(u-.55)*1.342):u}
+function pos(u){var p=prog(u),e=p*p*.55+p*.45;return{x:PX+(P.x)*e+P.cv*Math.sin(Math.PI*Math.min(1,p))*.9,y:PY-6+(HY-PY+2)*e,r:3+7*e,p:p}}
+function swing(){var n=performance.now();if(st==='idle'||st==='over'){start();return}if(st!=='pitch'||P.sw)return;P.sw=true;sw=n;pop(500,.05,.04,'sine');
+ var e=(n-t0)-P.d*.965,a=Math.abs(e),q=P.ball?1.9:1;a*=q;if(a>150)return;hit(e,a,n)}
+function hit(e,a,n){var ang=-e/105*46+(Math.random()-.5)*8,kind,dist;
+ a*=1+Math.floor(S.r/5)*.13;if(a<17){kind='HR'}else if(a<44){kind=Math.random()<.14?'3B':Math.random()<.8?'2B':'OUT'}else if(a<88){kind=Math.random()<.7?'1B':'OUT'}else kind=Math.random()<.5?'FOUL':'OUT';
+ if(Math.abs(ang)>43&&kind!=='FOUL'){if(kind==='HR')ang=ang>0?40:-40;else kind='FOUL'}
+ if(kind==='FOUL')ang=(e<0?-1:1)*(56+Math.random()*16)*-1*-1;
+ ang=e<0?-Math.abs(ang):Math.abs(ang);if(kind==='FOUL')ang=e<0?-62:62;
+ dist={HR:455,'3B':318,'2B':300,'1B':205,OUT:Math.random()<.5?150:262,FOUL:230}[kind]+Math.random()*16;
+ var r=ang*Math.PI/180;B={k:kind,x:HX+Math.sin(r)*dist*.82,y:HY-Math.cos(r)*dist*.86,h:{HR:150,'3B':44,'2B':52,'1B':20,OUT:dist>200?130:6,FOUL:70}[kind],d:{HR:1500,OUT:dist>200?1250:760,FOUL:750}[kind]||950,fly:dist>200};
+ st='hit';t0=n;pop(kind==='FOUL'?300:900,.09,.2);if(kind==='HR')setTimeout(function(){[523,659,784,1047].forEach(function(f,i){setTimeout(function(){pop(f,.18,.08,'triangle')},i*90)})},500)}
+function adv(n,walk){var q=0,o=S.on;if(walk){if(o[0]){if(o[1]){if(o[2])q++;o[2]=1}o[1]=1}o[0]=1}else{for(var i=0;i<n;i++){q+=o[2];o[2]=o[1];o[1]=o[0];o[0]=i===0?1:0}if(n===4){}}
+ var was=Math.floor(S.r/5);S.r+=q;var now=Math.floor(S.r/5);return{q:q,nw:now>was&&now<PK.length}}
+function runs(q){return q?' '+(q===1?'One run scores.':q+' runs score.'):''}
+function done(t,d){hud();say(t);wind(d||1500)}
+function out(t){S.o++;S.b=S.s=0;if(S.o>=3){hud();over(t);return}done(t)}
+function land(){var k=B.k;if(k==='FOUL'){if(S.s<2)S.s++;done(pick(['Foul. That\'s in the soup.','Foul ball. Somebody\'s going home with a souvenir.','Foul. You were close. You were loud, anyway.']),1200);return}
+ if(k==='OUT'){out(B.fly?pick(['Caught. He didn\'t even have to move.','Fly ball, and he\'s got it.']):pick(['Ground ball. He throws you out by a lot.','Right at him. Out.']));return}
+ S.b=S.s=0;S.h++;var a=adv({HR:4,'3B':3,'2B':2,'1B':1}[k]);if(k==='HR')S.hr++;
+ var t={HR:pick(['Gone! It\'s in somebody\'s dinner.','Gone! They\'ll need a new ball and a new window.','Home run. Walk. Don\'t run. You\'ve earned it.']),'3B':'Triple! You should stretch more.','2B':pick(['Double. Off the wall.','Double. Stand there like you meant it.']),'1B':pick(['Single. That\'ll do.','Base hit. Nothing wrong with that.'])}[k]+runs(a.q);
+ if(a.nw)t+=' Next stop: '+park()[0]+'.';done(t,a.nw?2400:1700)}
+function take(){if(P.sw||!P.ball){S.s++;pop(120,.1,.12);if(S.s>=3){out(P.sw?pick(['Strike three. You swung at a memory.','Strike three. It was a very nice swing.']):pick(['Strike three, looking. Looking doesn\'t count.','Strike three. That one was for you.']));return}
+  done(P.sw?(P.ball?'You chased it. That wasn\'t even over the plate.':{fast:'Missed. You were late to that one, or early. I looked away.',slow:'Changeup. It\'s supposed to do that.',curve:'Curveball. They\'ve all got one.',soap:'That\'s the soap. It slips halfway there.'}[P.k]):'Strike. You\'re allowed to swing.',1250);return}
+ S.b++;if(S.b>=4){S.b=S.s=0;var a=adv(0,1);done('Ball four. Take your base.'+runs(a.q)+(a.nw?' Next stop: '+park()[0]+'.':''),1500);return}done(pick(['Ball. Good eye.','Ball. You didn\'t want that one.']),1150)}
+function over(t){st='over';var nb=S.r>best;if(nb){best=S.r;try{localStorage.setItem('plungerball',best)}catch(e){}$('be').textContent=best}
+ say(t+' That\'s three. '+S.r+' run'+(S.r===1?'':'s')+', '+S.h+' hit'+(S.h===1?'':'s')+(S.hr?', '+S.hr+' gone':'')+'.'+(nb&&S.r?' That\'s your best.':''));$('go').textContent='PLAY AGAIN';
+ var p=park();$('lk').innerHTML='You made it to <b>'+p[0]+'</b>. '+(p[0]==='St. Louis'?'There\'s nowhere better to go.':'There\'s real baseball in '+p[3]+'. <a href="/#tonight">See who\'s playing</a>')}
+
+/* drawing */
+function C(a,b,r,f,s){x.beginPath();x.arc(a,b,r,0,7);if(f){x.fillStyle=f;x.fill()}if(s){x.strokeStyle=s;x.lineWidth=2;x.stroke()}}
+function guy(a,b,s,c){x.fillStyle='#0C2340';x.fillRect(a-3*s,b,2.4*s,7*s);x.fillRect(a+.6*s,b,2.4*s,7*s);x.fillStyle=c;x.beginPath();x.roundRect(a-4.4*s,b-9*s,8.8*s,10*s,3*s);x.fill();C(a,b-12*s,3.6*s,'#c98f66');x.fillStyle=c;x.beginPath();x.arc(a,b-12.6*s,3.8*s,Math.PI,0);x.fill()}
+function field(n){var p=park.call?S.r!==undefined?park():PK[0]:PK[0];x.fillStyle=p[1];x.fillRect(0,0,W,H);
+ x.fillStyle='rgba(255,255,255,.55)';[[60,40,26],[84,34,20],[300,58,24],[326,52,18]].forEach(function(c){C(c[0],c[1],c[2]*.7,'rgba(255,255,255,.6)')});
+ x.fillStyle='#22324d';x.fillRect(0,80,W,80);for(var i=0;i<92;i++)C(6+(i%46)*8.8,88+(i*7%13)+(i>45?22:0),3.4,['#FEDB00','#C41E3A','#fff','#6CACE4','#f3a6b5'][i%5]);
+ x.fillStyle='#0C2340';x.beginPath();x.moveTo(0,150);x.quadraticCurveTo(200,84,400,150);x.lineTo(400,176);x.quadraticCurveTo(200,112,0,176);x.fill();
+ x.fillStyle='#FEDB00';x.font='16px "Archivo Black",sans-serif';x.textAlign='center';x.fillText('BIGBANONOS',200,130);
+ x.fillStyle=p[2];x.beginPath();x.moveTo(0,176);x.quadraticCurveTo(200,112,400,176);x.lineTo(400,H);x.lineTo(0,H);x.fill();
+ x.fillStyle='#d7a16b';x.beginPath();x.moveTo(HX,HY+44);x.lineTo(HX+168,HY-128);x.quadraticCurveTo(HX,HY-300,HX-168,HY-128);x.closePath();x.fill();
+ x.fillStyle=p[2];x.beginPath();x.moveTo(HX,HY-26);x.lineTo(HX+104,HY-122);x.lineTo(HX,HY-212);x.lineTo(HX-104,HY-122);x.closePath();x.fill();
+ x.strokeStyle='#fff';x.lineWidth=3;x.beginPath();x.moveTo(HX,HY);x.lineTo(HX-218,HY-240);x.moveTo(HX,HY);x.lineTo(HX+218,HY-240);x.stroke();C(PX,PY+14,24,'#d7a16b');
+ [[HX+112,HY-122],[HX,HY-218],[HX-112,HY-122]].forEach(function(b,i){x.save();x.translate(b[0],b[1]);x.rotate(Math.PI/4);x.fillStyle='#fff';x.fillRect(-7,-7,14,14);x.restore();if(S.on&&S.on[i])guy(b[0]+(i?0:-2),b[1]-6,1.7,'#C41E3A')});
+ x.fillStyle='#fff';x.beginPath();x.moveTo(HX-13,HY-4);x.lineTo(HX+13,HY-4);x.lineTo(HX+13,HY+5);x.lineTo(HX,HY+14);x.lineTo(HX-13,HY+5);x.fill();
+ [[62,210],[200,176],[338,210],[122,282],[160,240],[246,240],[280,282]].forEach(function(f,i){var a=f[0],b=f[1];if(B&&B.k==='OUT'&&st==='hit'){var u=Math.min(1,(n-t0)/B.d),near=near0();if(near===i){a+=(B.x-a)*u;b+=(B.y-b)*u}}guy(a,b,i<3?1.25:1.5,'#fff')})}
+function near0(){var F=[[62,210],[200,176],[338,210],[122,282],[160,240],[246,240],[280,282]],m=0,d=1e9;F.forEach(function(f,i){var q=Math.hypot(f[0]-B.x,f[1]-B.y);if(q<d){d=q;m=i}});return m}
+function pitcher(n){var u=st==='wind'?Math.max(0,Math.min(1,(n-t0)/650)):0;guy(PX,PY,2,'#6CACE4');x.strokeStyle='#c98f66';x.lineWidth=5;x.lineCap='round';x.beginPath();x.moveTo(PX+8,PY-14);var a=st==='wind'?-u*3.6:.9;x.lineTo(PX+8+Math.cos(a)*17,PY-14+Math.sin(a)*17);x.stroke();if(st==='wind'&&u>0&&u<1)C(PX+8+Math.cos(a)*20,PY-14+Math.sin(a)*20,3,'#fff')}
+function batter(n){var u=sw?Math.min(1,(n-sw)/190):0,bx=HX-58,by=HY+2;if(sw&&n-sw>520&&st!=='pitch')sw=0;
+ x.fillStyle='rgba(0,0,0,.2)';x.beginPath();x.ellipse(bx,by+52,32,8,0,0,7);x.fill();
+ x.fillStyle='#0a0a0a';x.fillRect(bx-15,by+8,11,44);x.fillRect(bx+4,by+8,11,44);x.beginPath();x.roundRect(bx-19,by-38,38,52,9);x.fillStyle='#fff';x.fill();x.fillStyle='#14161c';x.beginPath();x.roundRect(bx-15,by-38,30,50,7);x.fill();
+ C(bx,by-55,16,'#d9a47c');x.fillStyle='#17120f';x.beginPath();x.arc(bx,by-58,17,Math.PI*.92,Math.PI*2.08);x.fill();x.fillRect(bx-15,by-60,30,12);x.fillStyle='#fff';x.fillRect(bx-17,by-53,4,9);x.fillRect(bx+13,by-53,4,9);
+ var a=-2.15+u*3.1,sx=bx+13,sy=by-24,hx=sx+Math.cos(a)*17,hy=sy+Math.sin(a)*13;x.strokeStyle='#fff';x.lineWidth=9;x.lineCap='round';x.beginPath();x.moveTo(sx-6,sy);x.lineTo(hx,hy);x.stroke();C(hx,hy,5,'#d9a47c');
+ x.save();x.translate(hx,hy);x.rotate(a);x.strokeStyle='#b9793a';x.lineWidth=6;x.beginPath();x.moveTo(-6,0);x.lineTo(56,0);x.stroke();x.fillStyle='#C41E3A';x.strokeStyle='#0a0a0a';x.lineWidth=2;x.beginPath();x.moveTo(54,-7);x.quadraticCurveTo(66,-17,76,-17);x.lineTo(76,17);x.quadraticCurveTo(66,17,54,7);x.closePath();x.fill();x.stroke();x.restore()}
+function ball(a,b,r){C(a,b,r,'#fff','#0C2340');x.strokeStyle='#C41E3A';x.lineWidth=Math.max(1,r*.16);x.beginPath();x.arc(a-r*.9,b,r*.8,-.7,.7);x.stroke();x.beginPath();x.arc(a+r*.9,b,r*.8,2.44,3.84);x.stroke()}
+function frame(n){requestAnimationFrame(frame);if(document.hidden)return;var k=cv.width/W;x.setTransform(k,0,0,k,0,-(H*k-cv.height)/1);
+ if(st==='wind'&&n-t0>650)throwIt(n);field(n);pitcher(n);
+ if(st==='pitch'){var u=(n-t0)/P.d;if(u>=1.13){batter(n);take();return}var q=pos(Math.min(1.13,u));x.fillStyle='rgba(0,0,0,.22)';x.beginPath();x.ellipse(q.x,q.y+q.r*1.9,q.r,q.r*.4,0,0,7);x.fill();batter(n);ball(q.x,q.y,q.r)}
+ else if(st==='hit'){batter(n);var v=Math.min(1,(n-t0)/B.d),e=1-Math.pow(1-v,1.5),a=HX+(B.x-HX)*e,b=HY+(B.y-HY)*e,z=Math.sin(Math.PI*v)*B.h;x.fillStyle='rgba(0,0,0,.22)';x.beginPath();x.ellipse(a,b,6,2.4,0,0,7);x.fill();ball(a,b-z,8-4.5*e);
+  if(B.k==='HR'&&v>.55&&!rm){for(var i=0;i<26;i++){var g=(n/6+i*53)%300;x.fillStyle=['#FEDB00','#C41E3A','#fff','#6CACE4'][i%4];x.fillRect((i*61+Math.sin(n/200+i)*9)%400,g,6,9)}}
+  if(B.k==='HR'&&v>.45){x.fillStyle='#FEDB00';x.strokeStyle='#0C2340';x.lineWidth=10;x.lineJoin='round';x.font='76px "Archivo Black",sans-serif';x.textAlign='center';x.strokeText('GONE',200,250);x.fillText('GONE',200,250)}
+  if(v>=1){land()}}else batter(n)}
+function size(){var r=cv.getBoundingClientRect(),d=Math.min(2,devicePixelRatio||1);cv.width=Math.round(r.width*d);cv.height=Math.round(r.height*d)}
+addEventListener('resize',size);size();requestAnimationFrame(frame);
+cv.addEventListener('pointerdown',function(e){e.preventDefault();swing()});$('go').addEventListener('pointerdown',function(e){e.preventDefault();swing()});
+addEventListener('keydown',function(e){if((e.code==='Space'||e.code==='Enter')&&!/^(sh|mu)$/.test(document.activeElement.id)&&document.activeElement.tagName!=='A'){e.preventDefault();if(!e.repeat)swing()}});
+document.addEventListener('visibilitychange',function(){if(document.hidden&&(st==='pitch'||st==='wind')){st='idle2'}else if(st==='idle2')wind(900)});
+$('mu').onclick=function(){snd=!snd;this.textContent='Sound: '+(snd?'on':'off');this.setAttribute('aria-pressed',!snd)};
+$('sh').onclick=function(){var b=this,t='I scored '+best+' in Plungerball. The bat is a plunger.',u='https://classicbaseball.world/plungerball.html';if(navigator.share)navigator.share({text:t,url:u}).catch(function(){});else navigator.clipboard.writeText(t+' '+u).then(function(){b.textContent='Copied';setTimeout(function(){b.textContent='Send my score'},1500)})};
+window.__pb={get s(){return S},get st(){return st},get P(){return P},get t0(){return t0},get B(){return B}};
+})();
+</script>
+<script data-goatcounter="https://classicbaseball.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script></body></html>
