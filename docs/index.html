@@ -75,13 +75,15 @@ tr.cut td{border-bottom:3px solid var(--red)}
 .foot{background:var(--navy);color:var(--white);padding:34px 0;font-size:14px}
 .foot a{color:var(--yellow)}
 @media(max-width:760px){.gw{grid-template-columns:repeat(3,1fr)}nav a{margin-left:12px}}
+td.c{white-space:nowrap}@media(max-width:480px){nav{width:100%;display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 10px}nav a{margin-left:0}}
+.lv{font-weight:800;font-size:13px;margin:12px 0 2px;opacity:.75}
 </style>
 </head>
 <body>
 
 <div class="top"><div class="wrap">
   <a class="bb" href="https://bigbanonos.com/"><span class="a">BIG</span><span class="b">BA</span><span class="c">NO</span><span class="d">NOS</span></a>
-  <nav><a href="#tonight">Tonight</a><a href="#standings">Standings</a><a href="#play">Play</a><a href="#cardinals">Cardinals</a><a href="/leagues.html">Leagues</a></nav>
+  <nav><a href="#tonight">Tonight</a><a href="#standings">Standings</a><a href="#leaders">Leaders</a><a href="#play">Play</a><a href="#cardinals">Cardinals</a><a href="/leagues.html">Leagues</a></nav>
 </div></div>
 
 <header class="hero"><div class="wrap">
@@ -105,66 +107,46 @@ tr.cut td{border-bottom:3px solid var(--red)}
 </div></header>
 
 <section id="tonight"><div class="wrap">
- <div class="sh"><span class="n">01</span><h2>Winter ball scoreboard</h2><span class="sub">Latest · updated Sat., Dec. 19</span></div>
+ <div class="sh"><span class="n">01</span><h2>Winter ball scoreboard</h2><span class="sub" id="liveAt">Updated Dec 26, 11:53 a.m. Eastern</span></div>
  <div class="grid2">
- <div class="box"><span class="tag">🇩🇴 LIDOM · MLB.TV</span><h3>Dominican Republic</h3>
- <div class="g"><span>Escogido 10, Estrellas 8</span><span class="t">F</span></div>
- <div class="g"><span>Águilas 7, Licey 5</span><span class="t">F</span></div>
- <div class="g"><span>Toros over Gigantes</span><span class="t">F/11</span></div>
- <div class="note"><b>Friday:</b> Escogido snapped the Estrellas' seven-game win streak, and the Águilas moved back into fourth. Four games left; the regular season ends Dec. 22.<br><a href="/league/lidom.html">Full LIDOM guide →</a></div></div>
- <div class="box"><span class="tag">🇻🇪 LVBP</span><h3>Venezuela</h3>
- <div class="g"><span>Caracas over Aragua</span><span class="t">F</span></div>
- <div class="note"><b>Friday:</b> the Leones del Caracas clinched a round-robin spot. Six games left in the 56-game regular season.<br><a href="/league/lvbp.html">LVBP guide →</a></div></div>
- <div class="box"><span class="tag">🇲🇽 LMP · MLB.TV</span><h3>Mexico</h3>
- <div class="note">Guasave leads the full-season standings; Los Mochis leads the second half. The second half closes Dec. 30.<br><a href="/league/lamp.html">LMP guide →</a></div></div>
- <div class="box"><span class="tag">🇵🇷 LBPRC · ViX</span><h3>Puerto Rico</h3>
- <div class="note">Every game streams on ViX this season. Regular season runs through Dec. 28.<br><a href="/league/lbprc.html">LBPRC guide →</a></div></div>
+ <div class="box"><span class="tag">🇩🇴 LIDOM · MLB.TV</span><h3>Dominican Republic</h3><div data-sb="131"><div class="lv">Next · Sunday, Dec 27</div><div class="g"><span>Águilas at Estrellas</span><span class="t">4 p.m.</span></div><div class="g"><span>Escogido at Licey</span><span class="t">4 p.m.</span></div><div class="lv">Tuesday, Dec 22</div><div class="g"><span>Estrellas 7, Gigantes 4</span><span class="t">F</span></div><div class="g"><span>Toros 5, Águilas 1</span><span class="t">F</span></div><div class="g"><span>Licey 10, Escogido 7</span><span class="t">F</span></div></div>
+ <div class="note">The round robin starts Sun., Dec. 27: Estrellas, Escogido, Licey and the Águilas.<br><a href="/league/lidom.html">Full LIDOM guide →</a></div></div>
+ <div class="box"><span class="tag">🇻🇪 LVBP</span><h3>Venezuela</h3><div data-sb="135"><div class="lv">Today</div><div class="g"><span>Magallanes at Aragua</span><span class="t">3 p.m.</span></div><div class="g"><span>Margarita at Anzoátegui</span><span class="t">5 p.m.</span></div><div class="g"><span>La Guaira at Lara</span><span class="t">5 p.m.</span></div><div class="g"><span>Caracas at Zulia</span><span class="t">7 p.m.</span></div><div class="lv">Tuesday, Dec 22</div><div class="g"><span>Zulia 12, Magallanes 4</span><span class="t">F</span></div><div class="g"><span>Lara 8, Margarita 6</span><span class="t">F</span></div><div class="g"><span>La Guaira 5, Caracas 4</span><span class="t">F</span></div><div class="g"><span>Aragua 3, Anzoátegui 2</span><span class="t">F</span></div></div>
+ <div class="note">The regular season ends this weekend, then the round robin.<br><a href="/league/lvbp.html">LVBP guide →</a></div></div>
+ <div class="box"><span class="tag">🇲🇽 LMP · MLB.TV</span><h3>Mexico</h3><div data-sb="132"><div class="lv">Today</div><div class="g"><span>Obregón at Mexicali</span><span class="t">7 p.m.</span></div><div class="g"><span>Obregón at Mexicali</span><span class="t">TBD</span></div><div class="g"><span>Guasave at Mazatlán</span><span class="t">7 p.m.</span></div><div class="g"><span>Hermosillo at Navojoa</span><span class="t">8 p.m.</span></div><div class="g"><span>Culiacán at Los Mochis</span><span class="t">8 p.m.</span></div><div class="g"><span>Jalisco at Nayarit</span><span class="t">8 p.m.</span></div><div class="lv">Friday, Dec 25</div><div class="g"><span>Mazatlán 7, Guasave 2</span><span class="t">F</span></div><div class="g"><span>Culiacán 8, Los Mochis 7</span><span class="t">F/12</span></div><div class="g"><span>Jalisco 4, Nayarit 0</span><span class="t">F</span></div><div class="g"><span>Navojoa 2, Hermosillo 0</span><span class="t">F</span></div></div>
+ <div class="note">The second half closes Dec. 30. The playoffs start Jan. 2.<br><a href="/league/lamp.html">LMP guide →</a></div></div>
+ <div class="box"><span class="tag">🇵🇷 LBPRC · ViX</span><h3>Puerto Rico</h3><div data-sb="133"><div class="lv">Today</div><div class="g"><span>Ponce at Mayagüez</span><span class="t">4:21 p.m.</span></div><div class="g"><span>Caguas at Carolina</span><span class="t">6:21 p.m.</span></div><div class="g"><span>San Juan at Santurce</span><span class="t">6:21 p.m.</span></div><div class="lv">Wednesday, Dec 23</div><div class="g"><span>Santurce 5, Caguas 3</span><span class="t">F</span></div><div class="g"><span>Carolina 13, Ponce 12</span><span class="t">F/10</span></div><div class="g"><span>Mayagüez 9, San Juan 0</span><span class="t">F</span></div></div>
+ <div class="note">Every game streams on ViX this season. The round robin starts Jan. 2.<br><a href="/league/lbprc.html">LBPRC guide →</a></div></div>
+ <div class="box"><span class="tag">🇦🇺 ABL · FREE ON YOUTUBE</span><h3>Australia</h3><div data-sb="595"><div class="lv">Today</div><div class="g"><span>Sydney 9, Brisbane 4</span><span class="t">F</span></div><div class="g"><span>Adelaide 11, Perth 4</span><span class="t">F</span></div></div>
+ <div class="note">Their Saturday night is your Saturday breakfast.<br><a href="/league/abl.html">ABL guide →</a></div></div>
  <div class="box"><span class="tag">🇯🇵 NPB · OPENS MARCH 26</span><h3>Japan</h3>
  <div class="note">The bathroom attendant explains how to watch the Tigers, Hawks and Giants from a stall in America.<br><a href="/league/npb.html">How to watch Japan →</a></div></div>
  </div>
 </div></section>
 
 <section id="standings"><div class="wrap">
- <div class="sh"><span class="n">02</span><h2>Standings</h2><span class="sub">Tabla de posiciones · through Fri., Dec. 18</span></div>
+ <div class="sh"><span class="n">02</span><h2>Standings</h2><span class="sub">Tabla de posiciones · updates itself</span></div>
  <div class="grid2">
- <div class="box"><span class="tag">🇩🇴 LIDOM</span>
- <table><tr><th>Team</th><th class="c">W-L</th><th class="c">GB</th></tr>
- <tr><td>Estrellas Orientales</td><td class="c">29-17</td><td class="c">—</td></tr>
- <tr><td>Leones del Escogido</td><td class="c">25-21</td><td class="c">4</td></tr>
- <tr><td>Tigres del Licey</td><td class="c">24-22</td><td class="c">5</td></tr>
- <tr class="cut"><td>Águilas Cibaeñas</td><td class="c">22-24</td><td class="c">7</td></tr>
- <tr><td>Gigantes del Cibao</td><td class="c">21-25</td><td class="c">8</td></tr>
- <tr><td>Toros del Este</td><td class="c">17-29</td><td class="c">12</td></tr></table>
- <div class="note">Top four (above the red line) make the round robin. The Estrellas have clinched. Four games left; season ends Dec. 22.</div></div>
- <div class="box"><span class="tag">🇻🇪 LVBP</span>
- <table><tr><th>Team</th><th class="c">W-L</th><th class="c">GB</th></tr>
- <tr><td>Leones del Caracas</td><td class="c">31-19</td><td class="c">—</td></tr>
- <tr><td>Cardenales de Lara</td><td class="c">29-21</td><td class="c">2</td></tr>
- <tr><td>Tigres de Aragua</td><td class="c">26-24</td><td class="c">5</td></tr>
- <tr class="cut"><td>Tiburones de La Guaira</td><td class="c">26-24</td><td class="c">5</td></tr>
- <tr><td>Navegantes del Magallanes</td><td class="c">25-25</td><td class="c">6</td></tr>
- <tr><td>Águilas del Zulia</td><td class="c">23-27</td><td class="c">8</td></tr>
- <tr><td>Caribes de Anzoátegui</td><td class="c">22-27</td><td class="c">8.5</td></tr>
- <tr><td>Bravos de Margarita</td><td class="c">17-32</td><td class="c">13.5</td></tr></table>
- <div class="note">Top four go straight to the round robin; fifth and sixth play a wild-card series for the last spot. Caracas has clinched.</div></div>
- <div class="box"><span class="tag">🇲🇽 LMP · overall record</span>
- <table><tr><th>Team</th><th class="c">W-L</th><th class="c">GB</th></tr>
- <tr><td>Algodoneros de Guasave</td><td class="c">33-21</td><td class="c">—</td></tr>
- <tr><td>Águilas de Mexicali</td><td class="c">34-23</td><td class="c">0.5</td></tr>
- <tr><td>Cañeros de Los Mochis</td><td class="c">34-23</td><td class="c">0.5</td></tr>
- <tr><td>Tomateros de Culiacán</td><td class="c">33-25</td><td class="c">2</td></tr>
- <tr><td>Naranjeros de Hermosillo</td><td class="c">32-25</td><td class="c">2.5</td></tr>
- <tr><td>Yaquis de Obregón</td><td class="c">28-27</td><td class="c">5.5</td></tr>
- <tr><td>Charros de Jalisco</td><td class="c">27-31</td><td class="c">8</td></tr>
- <tr><td>Venados de Mazatlán</td><td class="c">20-34</td><td class="c">13</td></tr>
- <tr><td>Jaguares de Nayarit</td><td class="c">20-35</td><td class="c">13.5</td></tr>
- <tr><td>Mayos de Navojoa</td><td class="c">20-37</td><td class="c">14.5</td></tr></table>
- <div class="note">The LMP ranks teams by points from each half of the season; this is the full-season record.</div></div>
+ <div class="box"><span class="tag">🇩🇴 LIDOM</span><div data-st="131"><table><tbody><tr><th>Team</th><th class="c">W-L</th><th class="c">GB</th></tr><tr><td>Estrellas Orientales</td><td class="c">30-20</td><td class="c">—</td></tr><tr><td>Leones del Escogido</td><td class="c">27-23</td><td class="c">3</td></tr><tr><td>Tigres del Licey</td><td class="c">27-23</td><td class="c">3</td></tr><tr class="cut"><td>Águilas Cibaeñas</td><td class="c">24-26</td><td class="c">6</td></tr><tr><td>Gigantes del Cibao</td><td class="c">22-28</td><td class="c">8</td></tr><tr><td>Toros del Este</td><td class="c">20-30</td><td class="c">10</td></tr></tbody></table></div><div class="note">The top four made the round robin.</div></div>
+ <div class="box"><span class="tag">🇻🇪 LVBP</span><div data-st="135"><table><tbody><tr><th>Team</th><th class="c">W-L</th><th class="c">GB</th></tr><tr><td>Cardenales de Lara</td><td class="c">32-22</td><td class="c">—</td></tr><tr><td>Leones del Caracas</td><td class="c">31-23</td><td class="c">1</td></tr><tr><td>Tigres de Aragua</td><td class="c">29-25</td><td class="c">3</td></tr><tr class="cut"><td>Tiburones de La Guaira</td><td class="c">28-26</td><td class="c">4</td></tr><tr><td>Águilas del Zulia</td><td class="c">27-27</td><td class="c">5</td></tr><tr><td>Navegantes del Magallanes</td><td class="c">26-28</td><td class="c">6</td></tr><tr><td>Caribes de Anzoátegui</td><td class="c">22-31</td><td class="c">9.5</td></tr><tr><td>Bravos de Margarita</td><td class="c">20-33</td><td class="c">11.5</td></tr></tbody></table></div><div class="note">Top four go straight to the round robin; fifth and sixth play a wild-card series for the last spot.</div></div>
+ <div class="box"><span class="tag">🇲🇽 LMP · overall record</span><div data-st="132"><table><tbody><tr><th>Team</th><th class="c">W-L</th><th class="c">GB</th></tr><tr><td>Algodoneros de Guasave</td><td class="c">35-25</td><td class="c">—</td></tr><tr><td>Tomateros de Culiacán</td><td class="c">36-26</td><td class="c">—</td></tr><tr><td>Águilas de Mexicali</td><td class="c">36-26</td><td class="c">—</td></tr><tr><td>Cañeros de Los Mochis</td><td class="c">36-27</td><td class="c">0.5</td></tr><tr><td>Naranjeros de Hermosillo</td><td class="c">35-27</td><td class="c">1</td></tr><tr><td>Yaquis de Obregón</td><td class="c">31-29</td><td class="c">4</td></tr><tr><td>Charros de Jalisco</td><td class="c">31-32</td><td class="c">5.5</td></tr><tr><td>Venados de Mazatlán</td><td class="c">22-36</td><td class="c">12</td></tr><tr><td>Mayos de Navojoa</td><td class="c">23-40</td><td class="c">13.5</td></tr><tr><td>Jaguares de Nayarit</td><td class="c">22-39</td><td class="c">13.5</td></tr></tbody></table></div><div class="note">The LMP ranks teams by points from each half of the season; this is the full-season record.</div></div>
+ <div class="box"><span class="tag">🇵🇷 LBPRC</span><div data-st="133"><table><tbody><tr><th>Team</th><th class="c">W-L</th><th class="c">GB</th></tr><tr><td>Gigantes de Carolina</td><td class="c">24-12</td><td class="c">—</td></tr><tr><td>Leones de Ponce</td><td class="c">21-15</td><td class="c">3</td></tr><tr><td>Criollos de Caguas</td><td class="c">20-16</td><td class="c">4</td></tr><tr><td>Indios de Mayagüez</td><td class="c">20-16</td><td class="c">4</td></tr><tr><td>Cangrejeros de Santurce</td><td class="c">14-22</td><td class="c">10</td></tr><tr><td>Senadores de San Juan</td><td class="c">9-27</td><td class="c">15</td></tr></tbody></table></div></div>
+ <div class="box"><span class="tag">🇦🇺 ABL</span><div data-st="595"><table><tbody><tr><th>Team</th><th class="c">W-L</th><th class="c">GB</th></tr><tr><td>Adelaide Giants</td><td class="c">15-6</td><td class="c">—</td></tr><tr><td>Brisbane Bandits</td><td class="c">11-10</td><td class="c">4</td></tr><tr><td>Perth Heat</td><td class="c">8-11</td><td class="c">6</td></tr><tr><td>Sydney Blue Sox</td><td class="c">6-13</td><td class="c">8</td></tr></tbody></table></div></div>
+ </div>
+</div></section>
+
+<section id="leaders"><div class="wrap">
+ <div class="sh"><span class="n">03</span><h2>Who's hitting, who's pitching</h2><span class="sub">Regular season leaders · qualified players</span></div>
+ <div class="grid2">
+ <div class="box"><span class="tag">🇩🇴 LIDOM</span><div data-ld="131"><div class="lv">Average</div><div class="g"><span>Ronny Simon, Toros</span><span class="t">.358</span></div><div class="g"><span>Marco Hernández, Escogido</span><span class="t">.353</span></div><div class="g"><span>Erik González, Escogido</span><span class="t">.319</span></div><div class="lv">Home runs</div><div class="g"><span>Marcell Ozuna, Gigantes</span><span class="t">9</span></div><div class="g"><span>Noelvi Marte, Gigantes</span><span class="t">8</span></div><div class="g"><span>Leo Bernal, Estrellas</span><span class="t">7</span></div><div class="lv">ERA</div><div class="g"><span>Wily Peralta, Gigantes</span><span class="t">1.76</span></div><div class="g"><span>Trevor Bauer, Estrellas</span><span class="t">2.25</span></div><div class="g"><span>Albert Abreu, Licey</span><span class="t">3.43</span></div></div></div>
+ <div class="box"><span class="tag">🇻🇪 LVBP</span><div data-ld="135"><div class="lv">Average</div><div class="g"><span>Aron Estrada, Zulia</span><span class="t">.414</span></div><div class="g"><span>Victor Bericoto, Caracas</span><span class="t">.377</span></div><div class="g"><span>Símon Muzziotti, La Guaira</span><span class="t">.371</span></div><div class="lv">Home runs</div><div class="g"><span>Lenyn Sosa, Caracas</span><span class="t">15</span></div><div class="g"><span>Carlos Pérez, Margarita</span><span class="t">14</span></div><div class="g"><span>Moisés Gómez, Margarita</span><span class="t">12</span></div><div class="lv">ERA</div><div class="g"><span>Giussepe Velasquez, Zulia</span><span class="t">4.23</span></div><div class="g"><span>Ronnie Williams, Aragua</span><span class="t">4.41</span></div><div class="g"><span>Jorge Garcia, Margarita</span><span class="t">5.48</span></div></div></div>
+ <div class="box"><span class="tag">🇲🇽 LMP</span><div data-ld="132"><div class="lv">Average</div><div class="g"><span>Dayson Croes, Los Mochis</span><span class="t">.396</span></div><div class="g"><span>Taiki Sekine, Mexicali</span><span class="t">.374</span></div><div class="g"><span>Joey Meneses, Culiacán</span><span class="t">.348</span></div><div class="lv">Home runs</div><div class="g"><span>Jon Singleton, Culiacán</span><span class="t">18</span></div><div class="g"><span>Carlos De La Cruz, Navojoa</span><span class="t">16</span></div><div class="g"><span>Rainel Rosario, Los Mochis</span><span class="t">15</span></div><div class="lv">ERA</div><div class="g"><span>Nick Margevicius, Hermosillo</span><span class="t">2.27</span></div><div class="g"><span>Humberto Castellanos, Mexicali</span><span class="t">2.31</span></div><div class="g"><span>Collin Wiles, Navojoa</span><span class="t">2.98</span></div></div></div>
+ <div class="box"><span class="tag">🇵🇷 LBPRC</span><div data-ld="133"><div class="lv">Average</div><div class="g"><span>Abimelec Ortiz, Carolina</span><span class="t">.362</span></div><div class="g"><span>Lisbel Diaz, Carolina</span><span class="t">.356</span></div><div class="g"><span>Emmanuel Rivera, Mayagüez</span><span class="t">.352</span></div><div class="lv">Home runs</div><div class="g"><span>Isan Díaz, Mayagüez</span><span class="t">9</span></div><div class="g"><span>Chris Arroyo, Ponce</span><span class="t">8</span></div><div class="g"><span>Jose F Miranda, Caguas</span><span class="t">8</span></div><div class="lv">ERA</div><div class="g"><span>Kaito Uchino, Carolina</span><span class="t">2.40</span></div><div class="g"><span>Ashton Goudeau, Mayagüez</span><span class="t">3.18</span></div><div class="g"><span>Chris Kachmar, Carolina</span><span class="t">3.22</span></div></div></div>
  </div>
 </div></section>
 
 <section class="lock"><div class="wrap">
-  <div class="sh"><span class="n" style="color:var(--yellow)">03</span><h2>The MLB lockout</h2></div>
+  <div class="sh"><span class="n" style="color:var(--yellow)">04</span><h2>The MLB lockout</h2></div>
   <div class="grid2">
     <div><div class="big"><span id="days">—</span><small>days without MLB</small></div></div>
     <div><ul>
@@ -177,7 +159,7 @@ tr.cut td{border-bottom:3px solid var(--red)}
 </div></section>
 
 <section id="play" class="play"><div class="wrap">
-  <div class="sh"><span class="n">04</span><h2>Play</h2><span class="sub">Built to crack Immaculate Grids</span></div>
+  <div class="sh"><span class="n">05</span><h2>Play</h2><span class="sub">Built to crack Immaculate Grids</span></div>
   <div class="grid2">
     <a class="box" href="/grid.html"><div class="em">🧩</div><h3>Grid Cracker</h3>Pick two teams or a team and a category. Every player who fits, rarest first.</a>
     <a class="box" href="/grid.html#stack"><div class="em">🥞</div><h3>Stack It</h3>Cardinals × Reds × Rays × 100+ strikeouts. As many conditions as you want.</a>
@@ -186,7 +168,7 @@ tr.cut td{border-bottom:3px solid var(--red)}
 </div></section>
 
 <section id="cardinals" class="stl"><div class="wrap">
-  <div class="sh"><span class="n">05</span><h2>The world according to Cardinals fans</h2></div>
+  <div class="sh"><span class="n">06</span><h2>The world according to Cardinals fans</h2></div>
   <div class="grid2">
     <div class="box"><span class="tag">🇩🇴 Winter ball</span><h3>Cardinals around the world</h3>
       <div class="g"><span>Leo Bernal (C)</span><span class="t">Estrellas</span></div>
@@ -197,11 +179,11 @@ tr.cut td{border-bottom:3px solid var(--red)}
       <div class="note">Leo Bernal caught Monday's Águilas–Estrellas game, batting ninth.</div></div>
     <div class="box"><span class="tag">🏈 Secret Cardinals fans · No. 1</span><h3>Peyton Manning is a Tommy Herr guy</h3>He told Eli on the ManningCast.<div class="note"><a href="/cardinals/peyton-manning-cardinals-fan.html">Where to watch it →</a></div></div>
     <div class="box"><span class="tag">🎵 Walk-up songs</span><h3>What every Cardinal walks up to</h3>
-      <div class="g"><span>Masyn Winn</span><span class="t"><a href="https://bigbanonos.com/michael-jackson/">Michael Jackson</a></span></div>
-      <div class="g"><span>Michael McGreevy</span><span class="t"><a href="https://bigbanonos.com/foo-fighters/">Foo Fighters</a></span></div>
-      <div class="g"><span>César Prieto</span><span class="t"><a href="https://bigbanonos.com/bad-bunny/">Bad Bunny</a></span></div>
-      <div class="g"><span>Victor Scott II</span><span class="t"><a href="https://bigbanonos.com/sexyy-red/">Sexyy Red</a></span></div>
-      <div class="note"><a href="https://bigbanonos.com/baseball/cardinals-walk-up-songs-2026/">All 34 songs →</a></div></div>
+      <div class="g"><span>Masyn Winn</span><span class="t"><a href="https://bigbanonos.com/michael-jackson/" target="_blank" rel="noopener">Michael Jackson</a></span></div>
+      <div class="g"><span>Michael McGreevy</span><span class="t"><a href="https://bigbanonos.com/foo-fighters/" target="_blank" rel="noopener">Foo Fighters</a></span></div>
+      <div class="g"><span>César Prieto</span><span class="t"><a href="https://bigbanonos.com/bad-bunny/" target="_blank" rel="noopener">Bad Bunny</a></span></div>
+      <div class="g"><span>Victor Scott II</span><span class="t"><a href="https://bigbanonos.com/sexyy-red/" target="_blank" rel="noopener">Sexyy Red</a></span></div>
+      <div class="note"><a href="https://bigbanonos.com/baseball/cardinals-walk-up-songs-2026/" target="_blank" rel="noopener">All 34 songs →</a></div></div>
     <div class="box"><span class="tag">⚾ The thesis</span><h3>The greatest team ever assembled</h3>
       The St. Louis Cardinals are the greatest team ever assembled, in any sport, any year, including fantasy teams. We're just getting started.
       <div class="note" style="margin-top:12px"><a href="/grid.html#bridge">Prove it with the Cardinals Bridge →</a></div></div>
@@ -209,7 +191,7 @@ tr.cut td{border-bottom:3px solid var(--red)}
 </div></section>
 
 <section><div class="wrap">
-  <div class="sh"><span class="n">06</span><h2>The archive</h2></div>
+  <div class="sh"><span class="n">07</span><h2>The archive</h2></div>
   <div class="grid2">
     <a class="box" href="/leagues.html" style="text-decoration:none;color:var(--navy)"><h3>Every league on Earth</h3>45+ leagues: where to watch, schedules, teams.</a>
     <a class="box" href="/wbc2026.html" style="text-decoration:none;color:var(--navy)"><h3>WBC 2026</h3>Venezuela's title, Italy's run, every result.</a>
@@ -218,12 +200,59 @@ tr.cut td{border-bottom:3px solid var(--red)}
 </div></section>
 
 <div class="foot"><div class="wrap">
-  Classic Baseball World is a BigBanonos production. For news, recaps and the global game every day, read <a href="https://worldbaseball.com">World Baseball Network</a>. Music, hoops and more at <a href="https://bigbanonos.com/">bigbanonos.com</a>.
+  Classic Baseball World is a BigBanonos production. For news, recaps and the global game every day, read <a href="https://worldbaseball.com" target="_blank" rel="noopener">World Baseball Network</a>. Music, hoops and more at <a href="https://bigbanonos.com/" target="_blank" rel="noopener">bigbanonos.com</a>.
 </div></div>
 
 <script>
 document.querySelectorAll('.card').forEach(c=>c.addEventListener('click',()=>c.classList.toggle('on')));
 (function(){var s=new Date('2026-12-02T05:01:00Z');var d=Math.floor((Date.now()-s)/864e5)+1;document.getElementById('days').textContent=d>0?d:'—';})();
+</script>
+<script id="live">
+(function(){
+var A='https://statsapi.mlb.com/api/v1/',Y=2026,L=[131,135,132,133,595],CUT={131:4,135:4};
+var N={667:['Águilas','Águilas Cibaeñas'],668:['Toros','Toros del Este'],669:['Estrellas','Estrellas Orientales'],670:['Gigantes','Gigantes del Cibao'],671:['Escogido','Leones del Escogido'],672:['Licey','Tigres del Licey'],
+673:['Mexicali','Águilas de Mexicali'],674:['Jalisco','Charros de Jalisco'],675:['Los Mochis','Cañeros de Los Mochis'],676:['Navojoa','Mayos de Navojoa'],677:['Hermosillo','Naranjeros de Hermosillo'],678:['Culiacán','Tomateros de Culiacán'],679:['Mazatlán','Venados de Mazatlán'],680:['Obregón','Yaquis de Obregón'],5482:['Guasave','Algodoneros de Guasave'],6483:['Nayarit','Jaguares de Nayarit'],
+685:['Santurce','Cangrejeros de Santurce'],686:['Caguas','Criollos de Caguas'],687:['Carolina','Gigantes de Carolina'],688:['Mayagüez','Indios de Mayagüez'],689:['Ponce','Leones de Ponce'],4087:['San Juan','Senadores de San Juan'],
+692:['Zulia','Águilas del Zulia'],693:['Lara','Cardenales de Lara'],694:['Anzoátegui','Caribes de Anzoátegui'],695:['Caracas','Leones del Caracas'],696:['Magallanes','Navegantes del Magallanes'],697:['Margarita','Bravos de Margarita'],698:['La Guaira','Tiburones de La Guaira'],699:['Aragua','Tigres de Aragua'],
+4064:['Adelaide','Adelaide Giants'],4065:['Brisbane','Brisbane Bandits'],4068:['Perth','Perth Heat'],4069:['Sydney','Sydney Blue Sox']};
+function esc(t){return String(t).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function nm(t,f){return esc(N[t.id]?N[t.id][f?1:0]:t.name)}
+function $(k,l){return document.querySelector('[data-'+k+'="'+l+'"]')}
+function get(u){return fetch(A+u).then(function(r){if(!r.ok)throw 0;return r.json()})}
+function et(d,o){o.timeZone='America/New_York';return new Intl.DateTimeFormat('en-US',o).format(d)}
+function ymd(n){return new Intl.DateTimeFormat('en-CA',{timeZone:'America/New_York'}).format(new Date(Date.now()+n*864e5))}
+function day(s){return new Date(s+'T12:00:00Z').toLocaleDateString('en-US',{timeZone:'UTC',weekday:'long',month:'short',day:'numeric'})}
+function clock(d){return et(d,{hour:'numeric',minute:'2-digit'}).replace(':00','').replace('AM','a.m.').replace('PM','p.m.')}
+function row(g){var a=g.teams.away,h=g.teams.home,st=g.status,ls=g.linescore||{},x,t;
+ if(st.abstractGameState==='Final'){if(/Postponed|Cancel/.test(st.detailedState))return '<div class="g"><span>'+nm(a.team)+' at '+nm(h.team)+'</span><span class="t">PPD</span></div>';
+  var w=(a.score||0)>(h.score||0)?a:h,l=w===a?h:a;x=nm(w.team)+' '+w.score+', '+nm(l.team)+' '+l.score;t='F'+(ls.currentInning&&ls.currentInning!==9?'/'+ls.currentInning:'')}
+ else if(st.abstractGameState==='Live'){x=nm(a.team)+' '+(a.score||0)+', '+nm(h.team)+' '+(h.score||0);t=(ls.inningState?ls.inningState.slice(0,3)+' ':'')+(ls.currentInning||'Live')}
+ else{x=nm(a.team)+' at '+nm(h.team);t=st.startTimeTBD?'TBD':clock(new Date(g.gameDate))}
+ return '<div class="g"><span>'+x+'</span><span class="t">'+t+'</span></div>'}
+function hd(t){return '<div class="lv">'+t+'</div>'}
+function scores(){return get('schedule?sportId=17&startDate='+ymd(-5)+'&endDate='+ymd(8)+'&hydrate=linescore,team').then(function(d){
+ var T=ymd(0),live=0;
+ L.forEach(function(l){var days=[],el=$('sb',l),o='';d.dates.forEach(function(x){var g=x.games.filter(function(y){var t=y.teams.home.team;return t.league&&t.league.id===l});if(g.length)days.push([x.date,g])});
+  var now=days.filter(function(x){return x[0]===T})[0],next=days.filter(function(x){return x[0]>T})[0],last=days.filter(function(x){return x[0]<T&&x[1].some(function(g){return g.status.abstractGameState==='Final'})}).pop();
+  if(now){o+=hd('Today')+now[1].map(row).join('');now[1].forEach(function(g){if(g.status.abstractGameState==='Live')live=1})}
+  else if(next)o+=hd('Next · '+day(next[0]))+next[1].map(row).join('');
+  if(last)o+=hd(day(last[0]))+last[1].map(row).join('');
+  if(el&&o)el.innerHTML=o});
+ document.getElementById('liveAt').textContent='Updated '+et(new Date(),{month:'short',day:'numeric'})+', '+clock(new Date())+' Eastern';return live})}
+function table(rows,cut){rows.sort(function(a,b){return (b.w-b.l)-(a.w-a.l)||b.w/(b.w+b.l||1)-a.w/(a.w+a.l||1)});var f=rows[0];
+ return '<table><tr><th>Team</th><th class="c">W-L</th><th class="c">GB</th></tr>'+rows.map(function(r,i){var gb=((f.w-r.w)+(r.l-f.l))/2;return '<tr'+(cut===i+1?' class="cut"':'')+'><td>'+nm(r.t,1)+'</td><td class="c">'+r.w+'-'+r.l+'</td><td class="c">'+(gb?gb:'—')+'</td></tr>'}).join('')+'</table>'}
+function standings(l){return Promise.all([get('standings?leagueId='+l+'&season='+Y+'&standingsTypes=regularSeason'),l===595||l===132?null:get('schedule?sportId=17&leagueId='+l+'&startDate='+Y+'-12-24&endDate='+(Y+1)+'-02-10&gameType=L')]).then(function(z){
+ var r=[];z[0].records.forEach(function(x){x.teamRecords.forEach(function(t){r.push({t:t.team,w:t.wins,l:t.losses})})});if(!r.length)return;var o='',m={},n=0;
+ if(z[1])z[1].dates.forEach(function(d){d.games.forEach(function(g){if(g.status.abstractGameState!=='Final'||g.teams.home.score==null||g.teams.home.score===g.teams.away.score)return;n++;['home','away'].forEach(function(k){var t=g.teams[k],q=m[t.team.id]=m[t.team.id]||{t:t.team,w:0,l:0};t.score>g.teams[k==='home'?'away':'home'].score?q.w++:q.l++})})});
+ if(n)o=hd('Round robin')+table(Object.keys(m).map(function(k){return m[k]}))+hd('Regular season');
+ $('st',l).innerHTML=o+table(r,CUT[l])})}
+var C=[['hitting','battingAverage','desc','avg','Average'],['hitting','homeRuns','desc','homeRuns','Home runs'],['pitching','earnedRunAverage','asc','era','ERA']];
+function leaders(l){return Promise.all(C.map(function(c){return get('stats?stats=season&group='+c[0]+'&season='+Y+'&sportId=17&leagueId='+l+'&playerPool=QUALIFIED&gameType=R&sortStat='+c[1]+'&order='+c[2]+'&limit=3')})).then(function(z){
+ $('ld',l).innerHTML=z.map(function(d,i){var s=(d.stats[0]||{}).splits||[];return hd(C[i][4])+s.map(function(p){return '<div class="g"><span>'+esc(p.player.fullName)+', '+nm(p.team)+'</span><span class="t">'+p.stat[C[i][3]]+'</span></div>'}).join('')}).join('')})}
+var no=function(){};
+function tick(){scores().then(function(v){setTimeout(function(){document.hidden?document.addEventListener('visibilitychange',tick,{once:true}):tick()},v?45e3:3e5)}).catch(no)}
+tick();L.forEach(function(l){standings(l).catch(no)});[131,135,132,133].forEach(function(l){leaders(l).catch(no)});
+})();
 </script>
 <script data-goatcounter="https://classicbaseball.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </body>
